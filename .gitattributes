@@ -4,3 +4,4 @@
 *.js filter=lfs diff=lfs merge=lfs -text
 *.qz filter=lfs diff=lfs merge=lfs -text
 *.ipynb filter=lfs diff=lfs merge=lfs -text
+Master[[:space:]]Students/Maren[[:space:]]Korsvik[[:space:]]Kjølseth/Specialization[[:space:]]Project/Model_1/lf_data/*_profile.csv filter=lfs diff=lfs merge=lfs -text
