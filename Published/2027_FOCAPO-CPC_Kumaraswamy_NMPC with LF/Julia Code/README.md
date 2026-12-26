@@ -40,10 +40,10 @@ NMPC and LedaFlow one sample at a time for the whole simulation.
 
 Afterwards, to plot the results:
 
-1. Run `plot_lf_results.ipynb` once for the case, to dump every LedaFlow trend logger to
+1. Run `plot_lf_results_case_<name>.ipynb` once for the case, to dump every LedaFlow trend logger to
    `<case>/full_lf_output.csv`. The include for `extract_full_output.jl` is commented out at the top of
-   `plot_lf_results.ipynb`; uncomment it for the first run.
-2. Run `plot_lf_results.ipynb` to produce the closed-loop figures in `<case>/lf_plots/`.
+   `plot_lf_results_case_<name>.ipynb`; uncomment it for the first run.
+2. Run `plot_lf_results_case_<name>.ipynb` to produce the closed-loop figures in `<case>/lf_plots/`.
 
 ## Simulation settings
 
@@ -59,6 +59,13 @@ Set in the case files. Both cases use the same values.
 
 The LedaFlow clock therefore leads the closed-loop clock by 2000 s; `plot_lf_results.jl` calls this
 offset `controller_on_time` and shifts the setpoint trajectory by it.
+
+## Objective function
+
+The objective tracks the four well flow-rate setpoints, penalises choke and pump speed movement, and
+penalises violation of the soft constraints. It also rewards keeping the chokes open. There is no
+explicit pump-work term: maximising the choke openings is used as a proxy for minimising pump work,
+since less throttling means less pump head is lost across the chokes.
 
 ## Network
 
@@ -129,7 +136,7 @@ last written. They are outputs, not inputs — editing them has no effect.
 
 Plotting:
 
-- `plot_lf_results.jl`, `plot_lf_results.ipynb` — closed-loop plant results over the whole run.
+- `plot_lf_results.jl`, `plot_lf_results_case_<name>.ipynb` — closed-loop plant results over the whole run.
   The notebook includes the case file and then the `.jl` file.
 - `plot_pred.jl`, `plot_pred.ipynb` — the NMPC prediction at a single chosen sample, read back from
   `mpc_pred/`. The x-axis spans one prediction horizon, not the whole run.

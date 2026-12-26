@@ -4,7 +4,8 @@ using LaTeXStrings
 # CLOSED-LOOP RESULT PLOTS
 #
 # Plots the LedaFlow (plant) trends for one completed case and writes them to <case_dir>/lf_plots.
-# This is a script, not a function: include it after a case file, from plot_lf_results.ipynb.
+# This is a script, not a function: include it after a case file, from
+# plot_lf_results_case_<name>.ipynb.
 # It requires full_lf_output.csv, which extract_full_output.jl produces at the end of a run.
 #
 # Everything here is plant data. To plot what the controller predicted instead, use plot_pred.jl.

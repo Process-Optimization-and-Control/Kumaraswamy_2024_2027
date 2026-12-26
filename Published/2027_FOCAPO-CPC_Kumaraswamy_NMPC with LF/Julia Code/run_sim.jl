@@ -189,8 +189,9 @@ function run_simulator(optimal_input, prev_input, sim_t, last_time_point, densit
     bias_well = (1 - L).*parent(bias_well) .+ L.*(parent(w_meas) .- parent(w_pred))
     bias_well = NamedArray(bias_well, (well_idx,)) # convert back to NamedArray with proper indexing
 
-    # Measurements of Flow going into the Mainline
-    w_mainline_meas = df[end, "MFR - total liquid@Mainline P 500m"]
+    # Measurements of Flow going into the Mainline. Sign flipped to match the injection direction,
+    # as for the well flows above.
+    w_mainline_meas = df[end, "MFR - total liquid@Mainline P 500m"]*(-1)
     # Calculate Bias for Mainline Flow Measurement
     L_mainline = mainline_flow_bias_filter
     bias_mainline =(1 - L_mainline)*bias_mainline + L_mainline*(w_mainline_meas - w_mainline_pred)

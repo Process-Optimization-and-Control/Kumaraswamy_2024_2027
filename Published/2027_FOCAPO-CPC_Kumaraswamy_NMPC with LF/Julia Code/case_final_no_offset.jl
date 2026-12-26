@@ -12,7 +12,8 @@
 #                         plant-model mismatch is left uncorrected. This is the baseline the
 #                         offset-free case is compared against.
 # Objective             : well flow setpoint tracking, plus a linear reward for holding the
-#                         chokes open. Pump work is minimised in this case.
+#                         chokes open. There is no explicit pump-work term: keeping the chokes
+#                         open is used as a proxy for minimising pump work.
 # Input regularisation  : L1 penalty on the movement of both the chokes and the pump speed,
 #                         on top of the hard rate-of-change constraints.
 #
